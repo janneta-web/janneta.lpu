@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ख़बरें: JanNeta | Regional News</title>
+<meta name="description" content="Daily regional news for your district: Meerut, Phagwara/Kapurthala or Jalandhar. Aggregated from Google News, with direct links.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lang="hi" data-theme="dark">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">जन</span>
+      <span><b>JanNeta · जाननेता</b><small>जानो अपने नेता को</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><span class="hi">होम</span><span class="en">Home</span></a>
+      <a class="active" href="news.html"><span class="hi">ख़बरें</span><span class="en">News</span></a>
+      <a href="meerut.html"><span class="hi">मेरठ</span><span class="en">Meerut</span></a>
+      <a href="phagwara.html"><span class="hi">फ़गवाड़ा</span><span class="en">Phagwara</span></a>
+      <a href="promises.html"><span class="hi">वादे</span><span class="en">Promises</span></a>
+      <a href="works.html"><span class="hi">काम</span><span class="en">Works</span></a>
+      <a href="compare.html"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+      <a href="quiz.html"><span class="hi">क्विज़</span><span class="en">Quiz</span></a>
+      <a href="learn.html"><span class="hi">सीखिए</span><span class="en">Learn</span></a>
+      <a href="about.html"><span class="hi">हमारे बारे में</span><span class="en">About</span></a>
+    </div>
+    <span id="userSlot"></span>
+    <button class="langbtn" id="langToggle">English</button>
+  </div>
+</nav>
+
+<div class="hero compact">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">होम</a> / ख़बरें</div>
+    <h1 class="hi">आपके क्षेत्र की <span class="grad">ख़बरें</span></h1>
+    <h1 class="en">News for <span class="grad">your region</span></h1>
+    <p class="tag hi">अपना क्षेत्र चुनिए और पिछले 24 घंटों की स्थानीय ख़बरें देखिए। JanNeta ख़बरें नहीं बनाता: ये Google News से जुड़े सीधे लिंक हैं, ताकि आप मूल स्रोत ख़ुद पढ़ सकें।</p>
+    <p class="tag en">Pick your region and see local news from the last 24 hours. JanNeta does not produce news: these are direct links from Google News, so you can read the original source yourself.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="news-controls">
+      <select class="sel" id="regionSel">
+        <option value="meerut">🏛️ मेरठ (UP)</option>
+        <option value="kapurthala">🌾 फ़गवाड़ा / कपूरथला (पंजाब)</option>
+        <option value="jalandhar">🏙️ जलंधर (पंजाब)</option>
+      </select>
+      <select class="sel" id="langSel">
+        <option value="hi">हिंदी ख़बरें</option>
+        <option value="en">English news</option>
+      </select>
+      <button class="btn soft" id="refreshBtn">🔄 <span class="hi">ताज़ा करें</span><span class="en">Refresh</span></button>
+    </div>
+
+    <div class="callout info" style="margin-top:0">
+      📰 <span class="hi"><b>पारदर्शिता:</b> ख़बरें Google News RSS से स्वतः आती हैं। किसी भी राजनीतिक दावे की जाँच के लिए हमेशा मूल लेख पढ़ें। JanNeta किसी ख़बर का संपादन या समर्थन नहीं करता।</span>
+      <span class="en"><b>Transparency:</b> news loads automatically from Google News RSS. Always read the original article before believing any political claim. JanNeta neither edits nor endorses any story.</span>
+    </div>
+
+    <div id="newsStatus" style="margin:16px 0;color:var(--muted);font-size:14px"></div>
+    <div id="newsList"></div>
+
+    <div class="card" style="margin-top:20px">
+      <h3 class="hi">📌 क्षेत्र के भरोसेमंद स्थानीय स्रोत</h3>
+      <h3 class="en">📌 Trusted local sources for your region</h3>
+      <div class="srcs">
+        <a class="src" target="_blank" rel="noopener" href="https://timesofindia.indiatimes.com/city/meerut">📎 TOI Meerut</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.amarujala.com/meerut">📎 अमर उजाला मेरठ</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.jagran.com/punjab/kapurthala-city.html">📎 दैनिक जागरण कपूरथला</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.tribuneindia.com/news/punjab/">📎 Tribune Punjab</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.hindustantimes.com/cities/lucknow">📎 HT UP</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="mark">जन</span> JanNeta · जाननेता</div>
+    <p><b class="hi">अस्वीकरण:</b><b class="en">Disclaimer:</b>
+      <span class="hi">शैक्षिक परियोजना। ख़बरें Google News से स्वतः एकत्रित; JanNeta उनका स्रोत नहीं है।</span>
+      <span class="en">Educational project. News aggregated automatically from Google News; JanNeta is not its source.</span>
+    </p>
+    <p style="margin-top:8px">JanNeta © <span id="year"></span> · <span class="hi">हर तथ्य के साथ स्रोत · कोई वोट सलाह नहीं</span><span class="en">Every fact with a source · No voting advice</span></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Regional news engine (free, no keys) ---------- */
+var NEWS_REGIONS = {
+  meerut:     { hi: "मेरठ",                    en: "Meerut" },
+  kapurthala: { hi: "फगवाड़ा OR कपूरथला",       en: "Phagwara OR Kapurthala" },
+  jalandhar:  { hi: "जलंधर",                   en: "Jalandhar" }
+};
+
+function newsRssUrl(region, lang) {
+  var q = NEWS_REGIONS[region][lang];
+  var feed = "https://news.google.com/rss/search?q=" + encodeURIComponent(q) +
+             "+when:1d&hl=" + (lang === "hi" ? "hi" : "en-IN") +
+             "&gl=IN&ceid=IN:" + (lang === "hi" ? "hi" : "en");
+  return feed;
+}
+function esc(s) { return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function timeAgo(pub) {
+  try {
+    var d = new Date(pub), diff = (Date.now() - d.getTime()) / 60000;
+    if (diff < 60) return Math.max(1, Math.round(diff)) + " मिनट पहले";
+    if (diff < 1440) return Math.round(diff / 60) + " घंटे पहले";
+    return d.toLocaleDateString("hi-IN");
+  } catch (e) { return ""; }
+}
+function renderItems(items) {
+  var box = document.getElementById("newsList");
+  if (!items.length) {
+    box.innerHTML = '<div class="callout warn">⚠️ अभी कोई ख़बर नहीं मिली। नीचे दिए स्थानीय स्रोत सीधे खोलें।</div>';
+    return;
+  }
+  box.innerHTML = items.map(function (it) {
+    return '<a class="news-item" target="_blank" rel="noopener" href="' + esc(it.link) + '">' +
+      "<b>" + esc(it.title) + "</b>" +
+      '<div class="news-meta"><span>🕒 ' + timeAgo(it.pub) + "</span>" +
+      (it.source ? "<span>📰 " + esc(it.source) + "</span>" : "") + "</div></a>";
+  }).join("");
+}
+
+async function loadViaRss2Json(region, lang) {
+  var url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(newsRssUrl(region, lang));
+  var res = await fetch(url);
+  var data = await res.json();
+  if (!data || data.status !== "ok" || !data.items) throw new Error("rss2json failed");
+  return data.items.slice(0, 12).map(function (it) {
+    return { title: it.title, link: it.link, pub: it.pubDate, source: it.author || (it.title.split(" - ").pop() || "") };
+  });
+}
+async function loadViaAllOrigins(region, lang) {
+  var url = "https://api.allorigins.win/raw?url=" + encodeURIComponent(newsRssUrl(region, lang));
+  var res = await fetch(url);
+  var xmlText = await res.text();
+  var doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  var nodes = doc.querySelectorAll("item");
+  var out = [];
+  nodes.forEach(function (n) {
+    if (out.length >= 12) return;
+    var title = n.querySelector("title") ? n.querySelector("title").textContent : "";
+    var link = n.querySelector("link") ? n.querySelector("link").textContent : "";
+    var pub = n.querySelector("pubDate") ? n.querySelector("pubDate").textContent : "";
+    var srcEl = n.querySelector("source");
+    out.push({ title: title, link: link, pub: pub, source: srcEl ? srcEl.textContent : "" });
+  });
+  if (!out.length) throw new Error("allorigins empty");
+  return out;
+}
+
+async function loadNews() {
+  var region = document.getElementById("regionSel").value;
+  var lang = document.getElementById("langSel").value;
+  var status = document.getElementById("newsStatus");
+  status.textContent = "ख़बरें लोड हो रही हैं…";
+  document.getElementById("newsList").innerHTML = "";
+  try {
+    renderItems(await loadViaRss2Json(region, lang));
+    status.textContent = "";
+  } catch (e1) {
+    try {
+      renderItems(await loadViaAllOrigins(region, lang));
+      status.textContent = "";
+    } catch (e2) {
+      status.innerHTML = "⚠️ ख़बरें लोड नहीं हो सकीं (इंटरनेट या नेटवर्क सीमा)। कृपया नीचे के स्थानीय स्रोत सीधे खोलें, या कुछ देर बाद 🔄 दबाएँ।";
+    }
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  /* default region follows the logged-in district */
+  try {
+    var u = JSON.parse(localStorage.getItem("jn_user") || "null");
+    if (u && u.district && NEWS_REGIONS[u.district]) {
+      document.getElementById("regionSel").value = u.district;
+    }
+  } catch (e) {}
+  document.getElementById("refreshBtn").addEventListener("click", loadNews);
+  document.getElementById("regionSel").addEventListener("change", loadNews);
+  document.getElementById("langSel").addEventListener("change", loadNews);
+  loadNews();
+});
+</script>
+
+<!-- LOGIN / ONBOARDING -->
+<div class="onb" id="onboarding">
+  <div class="onb-card">
+    <div class="mark">जन</div>
+    <h2>JanNeta में स्वागत है</h2>
+    <p>अपना नाम, राज्य और ज़िला चुनें, ताकि हम आपके क्षेत्र की जानकारी सबसे पहले दिखाएँ।</p>
+    <div class="onb-steps"><i class="on"></i><i></i><i></i></div>
+    <div id="obStep1">
+      <input type="text" id="obName" placeholder="आपका नाम / Your name" maxlength="40">
+      <div class="onb-actions"><button class="btn primary" id="obNext1">आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep2" style="display:none">
+      <div class="onb-grid" id="obStates"></div>
+      <div class="onb-actions"><button class="btn primary" id="obNext2" disabled>आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep3" style="display:none">
+      <div class="onb-grid" id="obDistricts"></div>
+      <div class="onb-actions">
+        <button class="btn ghost" id="obBack2" style="border:1.5px solid var(--line);color:var(--muted)">पीछे</button>
+        <button class="btn primary" id="obDone" disabled>शुरू करें</button>
+      </div>
+    </div>
+    <button class="skip" id="obSkip">बिना लॉग इन जारी रखें</button>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" id="chatFab" aria-label="Chat with JanNeta">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="bot-avatar">🤖</div>
+    <div><b>JanNeta सहायक</b><small>कुछ भी पूछें · DeepSeek से संचालित · कोई वोट सलाह नहीं</small></div>
+    <button class="chat-close" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-body"></div>
+  <div class="chips-row">
+    <button class="qchip" data-q="मेरठ का विधायक कौन है?">मेरठ का विधायक?</button>
+    <button class="qchip" data-q="MPLADS क्या है?">MPLADS क्या है?</button>
+    <button class="qchip" data-q="किसको वोट दूँ?">किसको वोट दूँ?</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" placeholder="अपना सवाल लिखिए… / Type your question…">
+    <button aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="chat.js"></script>
+<script src="main.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2e176528f2d4723',t:'MTc4NzIyOTU4MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f"}' crossorigin="anonymous"></script>
+</body>
+</html>

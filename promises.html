@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वादे: JanNeta | Manifesto Promise Tracker</title>
+<meta name="description" content="Manifesto promise tracker for the 2022 Uttar Pradesh election: documented pledges from BJP and SP manifestos, with sources and verification rules.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lang="hi" data-theme="dark">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">जन</span>
+      <span><b>JanNeta · जाननेता</b><small>जानो अपने नेता को</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><span class="hi">होम</span><span class="en">Home</span></a>
+      <a href="news.html"><span class="hi">ख़बरें</span><span class="en">News</span></a>
+      <a href="meerut.html"><span class="hi">मेरठ</span><span class="en">Meerut</span></a>
+      <a href="phagwara.html"><span class="hi">फ़गवाड़ा</span><span class="en">Phagwara</span></a>
+      <a class="active" href="promises.html"><span class="hi">वादे</span><span class="en">Promises</span></a>
+      <a href="works.html"><span class="hi">काम</span><span class="en">Works</span></a>
+      <a href="compare.html"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+      <a href="quiz.html"><span class="hi">क्विज़</span><span class="en">Quiz</span></a>
+      <a href="learn.html"><span class="hi">सीखिए</span><span class="en">Learn</span></a>
+      <a href="about.html"><span class="hi">हमारे बारे में</span><span class="en">About</span></a>
+    </div>
+    <span id="userSlot"></span>
+    <button class="langbtn" id="langToggle">English</button>
+  </div>
+</nav>
+
+<div class="hero compact">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">होम</a> / घोषणापत्र वादा ट्रैकर</div>
+    <h1 class="hi">वादा ट्रैकर: <span class="grad">सबूत</span> के साथ</h1>
+    <h1 class="en">Promise tracker: <span class="grad">with evidence</span></h1>
+    <p class="tag hi">भाषण के वादे नहीं: सिर्फ़ लिखित घोषणापत्रों के दर्ज वादे। हर वादे के साथ स्रोत, और हर स्थिति के लिए सत्यापन का स्पष्ट नियम। जो जाँचा नहीं गया, उसे "पूरा हुआ" कभी नहीं कहेंगे।</p>
+    <p class="tag en">Not rally rhetoric: only documented pledges from written manifestos. Every promise carries a source, and every status has a clear verification rule. What is not verified is never called "fulfilled".</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <span class="eyebrow hi">नियमावली</span><span class="eyebrow en">Method</span>
+    <h2 class="sec hi">पहले नियम, फिर निशानदेही</h2>
+    <h2 class="sec en">Rules first, then accountability</h2>
+    <div class="card reveal" style="margin-top:16px">
+      <h3>📏 हमारी जाँच पद्धति</h3>
+      <ul class="rubric-list" style="margin-top:10px">
+        <li class="hi"><b>वादा किसे मानेंगे:</b> घोषणापत्र में लिखी, एक विशिष्ट काम या परिणाम की प्रतिबद्धता। <span>(अस्पष्ट नारे वादा नहीं हैं।)</span></li>
+        <li class="en"><b>What counts as a pledge:</b> a specific action or outcome written in the manifesto. <span>(Vague slogans are not pledges.)</span></li>
+        <li class="hi"><b>सबूत क्या मानेंगे:</b> सरकारी आदेश, बजट दस्तावेज़, आधिकारिक डैशबोर्ड या योजना की रिपोर्ट। <span>(सिर्फ़ अख़बारी दावा पर्याप्त नहीं।)</span></li>
+        <li class="en"><b>What counts as evidence:</b> government orders, budget documents, official dashboards or scheme reports. <span>(A newspaper claim alone is not enough.)</span></li>
+        <li class="hi"><b>पार्टी बनाम व्यक्ति:</b> यह ट्रैकर पार्टियों के घोषणापत्र मापता है, किसी एक नेता के भाषण नहीं।</li>
+        <li class="en"><b>Party vs individual:</b> this tracker measures party manifestos, not one leader's speeches.</li>
+      </ul>
+      <div class="chips" style="margin-top:14px">
+        <span class="status done">✅ पूरा हुआ, सबूत सहित</span>
+        <span class="status progress">🔧 काम जारी, सबूत सहित</span>
+        <span class="status none">⛔ प्रगति के दस्तावेज़ नहीं मिले</span>
+        <span class="status review">🔍 जाँच जारी</span>
+        <span class="status na">➖ परखने लायक़ वादा नहीं</span>
+      </div>
+      <div class="callout info">💡 <span class="hi">इस डेमो संस्करण में सभी वादों की स्थिति <b>जाँच जारी</b> है, क्योंकि हर स्थिति के लिए आधिकारिक दस्तावेज़ जुटाए जा रहे हैं। यही ईमानदारी इस ट्रैकर की पहचान है।</span>
+      <span class="en">In this demo, every pledge is marked <b>under verification</b>, because official documents are being collected for each status. That honesty is the point of this tracker.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow hi">UP 2022 · भाजपा</span><span class="eyebrow en">UP 2022 · BJP</span>
+    <h2 class="sec hi">"लोक कल्याण संकल्प पत्र" के दर्ज वादे</h2>
+    <h2 class="sec en">Documented pledges from the "Lok Kalyan Sankalp Patra"</h2>
+    <div class="card reveal" style="margin-top:16px">
+      <div class="promise">
+        <div class="promise-row"><h4>किसानों को सिंचाई के लिए मुफ़्त बिजली</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: फ़रवरी 2022 में जारी घोषणापत्र की रिपोर्टिंग।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>गन्ना किसानों को 14 दिन में भुगतान, देरी पर ब्याज</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: हिंदुस्तान टाइम्स की घोषणापत्र रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>कन्या सुमंगला योजना: ₹15,000 से बढ़ाकर ₹20,000</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: हिंदुस्तान टाइम्स और Maps of India की रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>होली और दीपावली पर महिलाओं को 2 मुफ़्त LPG सिलेंडर (उज्जवला)</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: हिंदुस्तान टाइम्स की घोषणापत्र रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>60 वर्ष से अधिक आयु की महिलाओं के लिए मुफ़्त सार्वजनिक परिवहन</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: Free Press Journal की घोषणापत्र रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>30,000 माध्यमिक विद्यालयों और राज्य कॉलेजों का आधुनिकीकरण</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: Maps of India की घोषणापत्र रिपोर्ट।</p>
+      </div>
+      <div class="srcs">
+        <a class="src" target="_blank" rel="noopener" href="https://www.hindustantimes.com/elections/uttar-pradesh-assembly-election/bjp-releases-sankalp-patra-for-up-polls-key-highlights-of-manifesto-101644302402213.html">📎 Hindustan Times</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.mapsofindia.com/my-india/india/bjp-releases-sankalp-patra-for-up-election-2022-key-highlights-of-manifesto">📎 Maps of India</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.freepressjournal.in/india/up-elections-2022-from-free-electricity-to-waiver-of-farmers-loans-heres-a-look-at-manifestos-of-political-parties">📎 Free Press Journal</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow hi">UP 2022 · सपा</span><span class="eyebrow en">UP 2022 · SP</span>
+    <h2 class="sec hi">"समाजवादी वचन पत्र" के दर्ज वादे</h2>
+    <h2 class="sec en">Documented pledges from the "Samajwadi Vachan Patra"</h2>
+    <div class="card reveal" style="margin-top:16px">
+      <div class="promise">
+        <div class="promise-row"><h4>हर परिवार को 300 यूनिट मुफ़्त बिजली</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: Times Now और India Today की घोषणापत्र रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>सरकारी नौकरियों में महिलाओं के लिए 33% आरक्षण</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: India Today और Times Now की रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>₹10 में "समाजवादी थाली" देने वाली कैंटीन</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: The New Indian Express की रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>पुरानी पेंशन योजना (2005 से पहले वाली) बहाल</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: The New Indian Express की रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>सभी फसलों पर MSP और गन्ना किसानों को 15 दिन में भुगतान</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: Times Now की रिपोर्ट।</p>
+      </div>
+      <div class="promise">
+        <div class="promise-row"><h4>कक्षा 12 उत्तीर्ण लड़कियों को ₹36,000 कन्या विद्याधन</h4><span class="status review">🔍 जाँच जारी</span></div>
+        <p>स्रोत: India Today की रिपोर्ट।</p>
+      </div>
+      <div class="srcs">
+        <a class="src" target="_blank" rel="noopener" href="https://www.newindianexpress.com/nation/2022/feb/08/akhilesh-releases-samajwadi-poll-manifestopromising-slew-of-freebies-2416960.html">📎 The New Indian Express</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.indiatoday.in/elections/uttar-pradesh-assembly-polls-2022/story/up-polls-samajwadi-party-promises-33-reservation-to-women-in-govt-jobs-sops-for-farmers-1910506-2022-02-08">📎 India Today</a>
+        <a class="src" target="_blank" rel="noopener" href="https://www.timesnownews.com/india/article/up-elections-samajwadi-party-manifesto-2022-promises-agricultural-loan-waiver-rs-25-lakhs-to-deceased-farmers-kin-details/856975">📎 Times Now</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions no-print">
+    <a class="btn primary" href="works.html">🏗️ <span class="hi">अब विकास कार्य ट्रैकर देखें</span><span class="en">Now see the works tracker</span></a>
+  </div>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="mark">जन</span> JanNeta · जाननेता</div>
+    <p><b class="hi">अस्वीकरण:</b><b class="en">Disclaimer:</b>
+      <span class="hi">शैक्षिक परियोजना। वादे समाचार रिपोर्टों में दर्ज घोषणापत्रों से; मूल दस्तावेज़ उपलब्ध होने पर अद्यतन होंगे। किसी पार्टी के पक्ष या विपक्ष में कोई टिप्पणी नहीं।</span>
+      <span class="en">Educational project. Pledge texts come from manifesto reporting; they will be updated when the original documents are linked. No comment for or against any party.</span>
+    </p>
+    <p style="margin-top:8px">JanNeta © <span id="year"></span> · <span class="hi">हर तथ्य के साथ स्रोत · कोई वोट सलाह नहीं</span><span class="en">Every fact with a source · No voting advice</span></p>
+  </div>
+</footer>
+
+<!-- LOGIN / ONBOARDING -->
+<div class="onb" id="onboarding">
+  <div class="onb-card">
+    <div class="mark">जन</div>
+    <h2>JanNeta में स्वागत है</h2>
+    <p>अपना नाम, राज्य और ज़िला चुनें, ताकि हम आपके क्षेत्र की जानकारी सबसे पहले दिखाएँ।</p>
+    <div class="onb-steps"><i class="on"></i><i></i><i></i></div>
+    <div id="obStep1">
+      <input type="text" id="obName" placeholder="आपका नाम / Your name" maxlength="40">
+      <div class="onb-actions"><button class="btn primary" id="obNext1">आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep2" style="display:none">
+      <div class="onb-grid" id="obStates"></div>
+      <div class="onb-actions"><button class="btn primary" id="obNext2" disabled>आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep3" style="display:none">
+      <div class="onb-grid" id="obDistricts"></div>
+      <div class="onb-actions">
+        <button class="btn ghost" id="obBack2" style="border:1.5px solid var(--line);color:var(--muted)">पीछे</button>
+        <button class="btn primary" id="obDone" disabled>शुरू करें</button>
+      </div>
+    </div>
+    <button class="skip" id="obSkip">बिना लॉग इन जारी रखें</button>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" id="chatFab" aria-label="Chat with JanNeta">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="bot-avatar">🤖</div>
+    <div><b>JanNeta सहायक</b><small>कुछ भी पूछें · DeepSeek से संचालित · कोई वोट सलाह नहीं</small></div>
+    <button class="chat-close" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-body"></div>
+  <div class="chips-row">
+    <button class="qchip" data-q="MPLADS क्या है?">MPLADS क्या है?</button>
+    <button class="qchip" data-q="MLA vs MP अंतर">MLA vs MP</button>
+    <button class="qchip" data-q="किसको वोट दूँ?">किसको वोट दूँ?</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" placeholder="अपना सवाल लिखिए… / Type your question…">
+    <button aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="chat.js"></script>
+<script src="main.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2e176806cc04723',t:'MTc4NzIyOTU4OA=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

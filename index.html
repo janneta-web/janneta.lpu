@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JanNeta : जाननेता | जानो अपने नेता को</title>
+<meta name="description" content="JanNeta: source-backed voter education. Know your MLA, MP, elections, promises and development funds in plain Hindi. JanNeta never tells you whom to vote for.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lang="hi" data-theme="dark">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">जन</span>
+      <span><b>JanNeta · जाननेता</b><small>जानो अपने नेता को</small></span>
+    </a>
+    <div class="nav-links">
+      <a class="active" href="index.html"><span class="hi">होम</span><span class="en">Home</span></a>
+      <a href="news.html"><span class="hi">ख़बरें</span><span class="en">News</span></a>
+      <a href="meerut.html"><span class="hi">मेरठ</span><span class="en">Meerut</span></a>
+      <a href="phagwara.html"><span class="hi">फ़गवाड़ा</span><span class="en">Phagwara</span></a>
+      <a href="promises.html"><span class="hi">वादे</span><span class="en">Promises</span></a>
+      <a href="works.html"><span class="hi">काम</span><span class="en">Works</span></a>
+      <a href="compare.html"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+      <a href="quiz.html"><span class="hi">क्विज़</span><span class="en">Quiz</span></a>
+      <a href="learn.html"><span class="hi">सीखिए</span><span class="en">Learn</span></a>
+      <a href="about.html"><span class="hi">हमारे बारे में</span><span class="en">About</span></a>
+    </div>
+    <span id="userSlot"></span>
+    <button class="langbtn" id="langToggle">English</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <span class="hero-badge">🗳️ <span class="hi">हर तथ्य के साथ स्रोत · कोई वोट सलाह नहीं</span><span class="en">Every fact with a source · No voting advice</span></span>
+    <p class="tag" id="heroGreet" style="display:none">👋 नमस्ते, <b id="greetName"></b>! आपका स्वागत है।</p>
+    <h1 class="hi">जानो अपने <span class="grad">नेता</span> को,<br>रिकॉर्ड सहित, अपनी भाषा में।</h1>
+    <h1 class="en">Know your <span class="grad">representative</span>,<br>with receipts, in your language.</h1>
+    <p class="tag hi">विधायक, सांसद, चुनाव इतिहास, हलफ़नामा, घोषणापत्र के वादे और विकास निधि: सब कुछ एक जगह, सरल भाषा में, आधिकारिक स्रोतों से। नीचे 💬 दबाकर हमारे चैटबॉट से भी पूछ सकते हैं।</p>
+    <p class="tag en">Your MLA, MP, election history, affidavits, manifesto promises and development funds: all in one place, in plain language, from official sources. Tap 💬 below to ask our chatbot too.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="meerut.html">🏛️ <span class="hi">मेरठ देखें</span><span class="en">Explore Meerut</span></a>
+      <a class="btn ghost" href="phagwara.html">🌾 <span class="hi">फ़गवाड़ा देखें</span><span class="en">Explore Phagwara</span></a>
+      <button class="btn light" onclick="document.getElementById('chatFab').click()">💬 <span class="hi">चैटबॉट से पूछें</span><span class="en">Ask the chatbot</span></button>
+    </div>
+
+    <div class="count-strip">
+      <span class="cd-label">🗳️ <span class="hi">UP विधानसभा चुनाव 2027 (अनुमानित) तक</span><span class="en">Until UP Assembly polls 2027 (estimated)</span></span>
+      <span class="cd"><b id="cdD">0</b><span class="hi">दिन</span><span class="en">days</span></span>
+      <span class="cd"><b id="cdH">0</b><span class="hi">घंटे</span><span class="en">hours</span></span>
+      <span class="cd"><b id="cdM">0</b><span class="hi">मिनट</span><span class="en">min</span></span>
+      <span class="cd"><b id="cdS">0</b><span class="hi">सेकंड</span><span class="en">sec</span></span>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <b><span data-count="51" data-suffix="%">0%</span></b>
+        <span class="hi">UP विधायकों ने घोषित फ़ौजदारी मामले (2022)</span><span class="en">UP MLAs with declared criminal cases (2022)</span>
+        <a href="https://myneta.info/uttarpradesh2022/index.php?action=show_winners&sort=default" target="_blank" rel="noopener">ADR/MyNeta ↗</a>
+      </div>
+      <div class="stat">
+        <b><span data-count="91" data-suffix="%">0%</span></b>
+        <span class="hi">UP विधायक करोड़पति, घोषित संपत्ति (2022)</span><span class="en">UP MLAs who are crorepatis, declared assets (2022)</span>
+        <a href="https://myneta.info/uttarpradesh2022/index.php?action=show_winners&sort=default" target="_blank" rel="noopener">ADR/MyNeta ↗</a>
+      </div>
+      <div class="stat">
+        <b><span data-count="72" data-suffix="%">0%</span></b>
+        <span class="hi">विजेताओं को 50% से कम वोट, अल्पसंख्यक जनादेश (2022)</span><span class="en">winners elected with under 50% votes, minority mandates (2022)</span>
+        <a href="https://adrindia.org/sites/default/files/Uttar_Pradesh_Assembly_Elections_2022_Analysis_of_Vote_Share_and_Margin_of_Victory_of_Winners_English.pdf" target="_blank" rel="noopener">ADR विश्लेषण ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <span class="eyebrow hi">क्षेत्र चुनें</span><span class="eyebrow en">Choose a constituency</span>
+    <h2 class="sec hi">दो क्षेत्र, पूरी गहराई: UP से और पंजाब से</h2>
+    <h2 class="sec en">Two constituencies, full depth: from UP and from Punjab</h2>
+    <p class="sub hi">यह डेमो सिद्ध करता है कि JanNeta का मॉडल किसी भी राज्य में काम करता है। लॉग इन करने पर आपका चुना हुआ क्षेत्र यहाँ हाइलाइट होगा।</p>
+    <p class="sub en">This demo proves the JanNeta model works in any state. When you log in, your chosen district is highlighted here.</p>
+
+    <div class="grid2" style="margin-top:22px">
+      <a class="plain" href="meerut.html">
+        <div class="card lift const-tile reveal" data-area="meerut" style="position:relative">
+          <span class="arrow">→</span>
+          <span class="state-tag">उत्तर प्रदेश · Uttar Pradesh</span>
+          <h3>🏛️ मेरठ</h3>
+          <div class="chips">
+            <span class="chip party"><span class="dot"></span>विधायक: राफ़िक़ अंसारी (SP)</span>
+            <span class="chip party"><span class="dot"></span>सांसद: अरुण गोविल (BJP)</span>
+          </div>
+          <p style="color:var(--muted);font-size:14px">हलफ़नामा सार · चुनाव इतिहास 1977 से · MPLADS और MLALAD · पाठशाला</p>
+        </div>
+      </a>
+      <a class="plain" href="phagwara.html">
+        <div class="card lift const-tile reveal" data-area="kapurthala" data-alt="jalandhar" style="position:relative">
+          <span class="arrow">→</span>
+          <span class="state-tag">पंजाब · Punjab</span>
+          <h3>🌾 फ़गवाड़ा + जलंधर</h3>
+          <div class="chips">
+            <span class="chip party"><span class="dot"></span>विधायक: बलविंदर सिंह ढालीवाल (INC)</span>
+            <span class="chip party"><span class="dot"></span>सांसद: चरणजीत सिंह चन्नी (INC)</span>
+          </div>
+          <p style="color:var(--muted);font-size:14px">SC आरक्षित क्षेत्र · हलफ़नामा सार · चुनाव इतिहास · सत्यता का नियम: जो सत्यापित नहीं, वह खाली</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow hi">फ़ीचर</span><span class="eyebrow en">Features</span>
+    <h2 class="sec hi">सिर्फ़ जानकारी, और वह भी सही तरीक़े से</h2>
+    <h2 class="sec en">Only information, done the right way</h2>
+    <div class="grid3" style="margin-top:22px">
+      <a class="plain" href="news.html">
+        <div class="card lift reveal"><div class="card-ico">📰</div>
+          <h3>आपके क्षेत्र की ख़बरें</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">मेरठ, फ़गवाड़ा या जलंधर की ताज़ा ख़बरें, हर दिन, आपके चुने क्षेत्र के अनुसार।</p>
+        </div>
+      </a>
+      <a class="plain" href="promises.html">
+        <div class="card lift reveal"><div class="card-ico teal">🤝</div>
+          <h3>घोषणापत्र वादा ट्रैकर</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">UP 2022 के BJP और SP घोषणापत्रों के दर्ज वादे, स्रोत सहित और सत्यापन के स्पष्ट नियमों के साथ।</p>
+        </div>
+      </a>
+      <a class="plain" href="works.html">
+        <div class="card lift reveal"><div class="card-ico gold">🏗️</div>
+          <h3>विकास कार्य ट्रैकर</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">MPLADS और MLALAD की रिलीज़, कामों की स्थिति और सत्यापन पाइपलाइन, पार्टी और क्षेत्र के हिसाब से।</p>
+        </div>
+      </a>
+      <a class="plain" href="compare.html">
+        <div class="card lift reveal"><div class="card-ico">⚖️</div>
+          <h3>तब बनाम अब: उसी क्षेत्र में</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">एक ही क्षेत्र के वर्तमान और पूर्व प्रतिनिधियों की बराबर-बराबर तुलना, बिना किसी स्कोर या रैंकिंग के।</p>
+        </div>
+      </a>
+      <a class="plain" href="learn.html">
+        <div class="card lift reveal"><div class="card-ico teal">📖</div>
+          <h3>लोकतंत्र की पाठशाला</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">MLA बनाम MP, हलफ़नामा कैसे पढ़ें, MPLADS क्या है, वोट कैसे दें।</p>
+        </div>
+      </a>
+      <a class="plain" href="quiz.html">
+        <div class="card lift reveal" style="border:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent)"><div class="card-ico">🎯</div>
+          <h3>लोकतंत्र क्विज़</h3>
+          <p style="color:var(--muted);font-size:14px;margin-top:6px">10 सवालों का मज़ेदार क्विज़: चुनाव, संस्थाएँ और आपके अधिकार। स्कोर बनाइए, सीखिए, शेयर कीजिए।</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <span class="eyebrow hi">समस्या</span><span class="eyebrow en">The problem</span>
+    <div class="card reveal" style="margin-top:14px">
+      <h3 class="hi">जानकारी है, पर आप तक पहुँचती नहीं</h3>
+      <h3 class="en">The information exists, but it never reaches you</h3>
+      <p class="hi" style="color:var(--muted);margin-top:8px">हलफ़नामे, संसदीय रिकॉर्ड, विकास निधि का डेटा: सब आधिकारिक पोर्टलों पर मौजूद है, पर दर्जनों साइटों में बिखरा है, जटिल भाषा में है, और आम मतदाता की भाषा में नहीं। JanNeta इसी आख़िरी मील को जोड़ता है: जानकारी को इकट्ठा करो, सरल बनाओ, क्षेत्र के स्तर पर दो।</p>
+      <p class="en" style="color:var(--muted);margin-top:8px">Affidavits, legislative records, development fund data: all of it exists on official portals, but scattered across dozens of sites, in complex language, never in the voter's language. JanNeta bridges this last mile: aggregate the information, simplify it, deliver it at constituency level.</p>
+      <div class="actions">
+        <a class="btn primary" href="about.html"><span class="hi">पूरा विज़न पढ़ें</span><span class="en">Read the full vision</span></a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="mark">जन</span> JanNeta · जाननेता</div>
+    <p><b class="hi">अस्वीकरण:</b><b class="en">Disclaimer:</b>
+      <span class="hi">शैक्षिक परियोजना (स्कूल प्रतियोगिता)। जानकारी सार्वजनिक आधिकारिक स्रोतों से, "जैसी घोषित"। आधिकारिक वेबसाइट नहीं; किसी उम्मीदवार या पार्टी का समर्थन नहीं।</span>
+      <span class="en">Educational project (school competition). Information from public official sources, "as declared". Not an official website; endorses no candidate or party.</span>
+    </p>
+    <p style="margin-top:8px">JanNeta © <span id="year"></span> · <span class="hi">हर तथ्य के साथ स्रोत · कोई वोट सलाह नहीं</span><span class="en">Every fact with a source · No voting advice</span></p>
+  </div>
+</footer>
+
+<!-- LOGIN / ONBOARDING -->
+<div class="onb" id="onboarding">
+  <div class="onb-card">
+    <div class="mark">जन</div>
+    <h2>JanNeta में स्वागत है</h2>
+    <p>अपना नाम, राज्य और ज़िला चुनें, ताकि हम आपके क्षेत्र की जानकारी सबसे पहले दिखाएँ।</p>
+    <div class="onb-steps"><i class="on"></i><i></i><i></i></div>
+    <div id="obStep1">
+      <input type="text" id="obName" placeholder="आपका नाम / Your name" maxlength="40">
+      <div class="onb-actions"><button class="btn primary" id="obNext1">आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep2" style="display:none">
+      <div class="onb-grid" id="obStates"></div>
+      <div class="onb-actions"><button class="btn primary" id="obNext2" disabled>आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep3" style="display:none">
+      <div class="onb-grid" id="obDistricts"></div>
+      <div class="onb-actions">
+        <button class="btn ghost" id="obBack2" style="border:1.5px solid var(--line);color:var(--muted)">पीछे</button>
+        <button class="btn primary" id="obDone" disabled>शुरू करें</button>
+      </div>
+    </div>
+    <button class="skip" id="obSkip">बिना लॉग इन जारी रखें</button>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" id="chatFab" aria-label="Chat with JanNeta">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="bot-avatar">🤖</div>
+    <div><b>JanNeta सहायक</b><small>कुछ भी पूछें · DeepSeek से संचालित · कोई वोट सलाह नहीं</small></div>
+    <button class="chat-close" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-body"></div>
+  <div class="chips-row">
+    <button class="qchip" data-q="मेरठ का विधायक कौन है?">मेरठ का विधायक?</button>
+    <button class="qchip" data-q="MPLADS क्या है?">MPLADS क्या है?</button>
+    <button class="qchip" data-q="अनुच्छेद 21 क्या है?">अनुच्छेद 21 क्या है?</button>
+    <button class="qchip" data-q="किसको वोट दूँ?">किसको वोट दूँ?</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" placeholder="अपना सवाल लिखिए… / Type your question…">
+    <button aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script>
+/* countdown to estimated UP 2027 assembly polls (Feb 2027) */
+(function(){
+  var target = new Date("2027-02-15T07:00:00+05:30").getTime();
+  function tick(){
+    var d = target - Date.now();
+    if (d < 0) d = 0;
+    document.getElementById("cdD").textContent = Math.floor(d/86400000);
+    document.getElementById("cdH").textContent = Math.floor(d%86400000/3600000);
+    document.getElementById("cdM").textContent = Math.floor(d%3600000/60000);
+    document.getElementById("cdS").textContent = Math.floor(d%60000/1000);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="chat.js"></script>
+<script src="main.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f"}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2e1758099bb4723',t:'MTc4NzIyOTU0Nw=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

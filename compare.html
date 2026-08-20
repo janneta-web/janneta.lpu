@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>तुलना: JanNeta | Same-seat Then vs Now</title>
+<meta name="description" content="Compare the CURRENT representative of a constituency with its PAST representatives, seat by seat. No ranking, no best candidate.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-lang="hi" data-theme="dark">
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="mark">जन</span>
+      <span><b>JanNeta · जाननेता</b><small>जानो अपने नेता को</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><span class="hi">होम</span><span class="en">Home</span></a>
+      <a href="news.html"><span class="hi">ख़बरें</span><span class="en">News</span></a>
+      <a href="meerut.html"><span class="hi">मेरठ</span><span class="en">Meerut</span></a>
+      <a href="phagwara.html"><span class="hi">फ़गवाड़ा</span><span class="en">Phagwara</span></a>
+      <a href="promises.html"><span class="hi">वादे</span><span class="en">Promises</span></a>
+      <a href="works.html"><span class="hi">काम</span><span class="en">Works</span></a>
+      <a class="active" href="compare.html"><span class="hi">तुलना</span><span class="en">Compare</span></a>
+      <a href="quiz.html"><span class="hi">क्विज़</span><span class="en">Quiz</span></a>
+      <a href="learn.html"><span class="hi">सीखिए</span><span class="en">Learn</span></a>
+      <a href="about.html"><span class="hi">हमारे बारे में</span><span class="en">About</span></a>
+    </div>
+    <span id="userSlot"></span>
+    <button class="langbtn" id="langToggle">English</button>
+  </div>
+</nav>
+
+<div class="hero compact">
+  <div class="hero-grid-bg"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="index.html">होम</a> / तुलना</div>
+    <h1 class="hi">तब बनाम अब: <span class="grad">उसी क्षेत्र</span> के नेता</h1>
+    <h1 class="en">Then vs Now: <span class="grad">the same seat</span>, different years</h1>
+    <p class="tag hi">एक क्षेत्र चुनिए। उस क्षेत्र के आज के प्रतिनिधि की तुलना उसी क्षेत्र के किसी पुराने प्रतिनिधि से कीजिए। कोई रैंक नहीं, कोई "बेहतर" नहीं, सिर्फ़ तथ्य।</p>
+    <p class="tag en">Pick a seat. Compare today's representative of that seat with a past representative of the same seat. No ranks, no "better", only facts.</p>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section>
+    <div class="seat-tabs" id="seatTabs"></div>
+
+    <div class="card reveal">
+      <div class="vs-strip">
+        <div style="text-align:center">
+          <div class="avatar" id="nowAvatar" style="margin:0 auto">अ</div>
+          <b id="nowName" style="display:block;margin-top:8px"></b>
+          <span class="status done" style="margin-top:6px">अभी · Current</span>
+        </div>
+        <div class="vs-circle">VS</div>
+        <div style="text-align:center">
+          <div class="avatar" id="pastAvatar" style="margin:0 auto;background:linear-gradient(135deg,#64748b,#475569)">पू</div>
+          <b id="pastName" style="display:block;margin-top:8px"></b>
+          <span class="status na" style="margin-top:6px" id="pastYearBadge">पूर्व · Past</span>
+        </div>
+      </div>
+
+      <div class="picker">
+        <div>
+          <label class="hi">इसी क्षेत्र का पूर्व प्रतिनिधि चुनें</label>
+          <label class="en">Pick a past representative of this seat</label>
+          <select class="sel" id="pastSel" style="width:100%"></select>
+        </div>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:30%"></th><th style="width:35%" id="colNow">अभी</th><th style="width:35%" id="colPast">पूर्व</th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+
+      <div class="callout info" style="margin-top:14px">📌
+        <span class="hi">जहाँ "संकलित नहीं" लिखा है, वहाँ आँकड़ा इस संस्करण में शामिल नहीं किया गया, ताकि गलत जानकारी न दिखे। आधिकारिक अभिलेख जुड़ने पर जोड़ा जाएगा।</span>
+        <span class="en">Where it reads "not compiled", that figure is intentionally left out of this version to avoid wrong data. It will be added once official records are linked.</span>
+      </div>
+      <div class="srcs" id="cmpSrcs"></div>
+    </div>
+  </section>
+
+  <div class="actions no-print">
+    <a class="btn primary" href="quiz.html">🎯 <span class="hi">अब क्विज़ खेलें</span><span class="en">Now play the quiz</span></a>
+  </div>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-brand"><span class="mark">जन</span> JanNeta · जाननेता</div>
+    <p><b class="hi">अस्वीकरण:</b><b class="en">Disclaimer:</b>
+      <span class="hi">शैक्षिक परियोजना। जानकारी सार्वजनिक आधिकारिक स्रोतों से, "जैसी घोषित"। किसी उम्मीदवार या पार्टी का समर्थन नहीं।</span>
+      <span class="en">Educational project. Information from public official sources, "as declared". Endorses no candidate or party.</span>
+    </p>
+    <p style="margin-top:8px">JanNeta © <span id="year"></span> · <span class="hi">हर तथ्य के साथ स्रोत · कोई वोट सलाह नहीं</span><span class="en">Every fact with a source · No voting advice</span></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- Same-seat Then vs Now comparison ---------- */
+var NA = "संकलित नहीं";
+
+var SEATS = {
+  "meerut-ac": {
+    tab: "मेरठ विधानसभा", tabEn: "Meerut Assembly",
+    now: { name: "राफ़िक़ अंसारी", role: "विधायक (MLA)", party: "समाजवादी पार्टी (SP)", year: "2022", votes: "1,06,395", share: "52.93%", margin: "26,065", assets: "₹1.40 करोड़", cases: "1 घोषित मामला (लंबित)", src: "https://www.myneta.info/uttarpradesh2022/candidate.php?candidate_id=410" },
+    past: [
+      { name: "राफ़िक़ अंसारी", party: "समाजवादी पार्टी (SP)", year: "2017", votes: "1,03,217", share: "52.79%", margin: "28,769", src: "https://www.oneindia.com/meerut-assembly-elections-up-48/" },
+      { name: "डॉ. लक्ष्मीकांत बाजपेयी", party: "भारतीय जनता पार्टी (BJP)", year: "2012", votes: NA, share: NA, margin: NA, src: "https://www.oneindia.com/meerut-assembly-elections-up-48/" },
+      { name: "हाजी याक़ूब", party: "UPUDF", year: "2007", votes: NA, share: NA, margin: NA, src: "https://www.oneindia.com/meerut-assembly-elections-up-48/" }
+    ]
+  },
+  "meerut-pc": {
+    tab: "मेरठ लोकसभा", tabEn: "Meerut Lok Sabha",
+    now: { name: "अरुण गोविल", role: "सांसद (MP)", party: "भारतीय जनता पार्टी (BJP)", year: "2024", votes: "5,46,469", share: "46.21%", margin: "10,585", assets: "₹14.44 करोड़", cases: "कोई घोषित मामला नहीं", src: "https://myneta.info/LokSabha2024/candidate.php?candidate_id=1923" },
+    past: [
+      { name: "राजेंद्र अग्रवाल", party: "भारतीय जनता पार्टी (BJP)", year: "2019", votes: NA, share: NA, margin: NA, src: "https://www.cnbctv18.com/india/politics/meerut-lok-sabha-election-2024-result-live-updates-arun-govil-devvrat-kumar-tyagi-19422765-19422765.htm" },
+      { name: "राजेंद्र अग्रवाल", party: "भारतीय जनता पार्टी (BJP)", year: "2014", votes: NA, share: NA, margin: NA, src: "https://www.cnbctv18.com/india/politics/meerut-lok-sabha-election-2024-result-live-updates-arun-govil-devvrat-kumar-tyagi-19422765-19422765.htm" }
+    ]
+  },
+  "jalandhar-pc": {
+    tab: "जलंधर लोकसभा", tabEn: "Jalandhar Lok Sabha",
+    now: { name: "चरणजीत सिंह चन्नी", role: "सांसद (MP)", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2024", votes: "3,90,053", share: "39.62%", margin: "1,75,993", assets: "₹10.21 करोड़", cases: "कोई घोषित मामला नहीं", src: "https://www.myneta.info/LokSabha2024/candidate.php?candidate_id=8738" },
+    past: [
+      { name: "संतोख सिंह चौधरी", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2019", votes: NA, share: NA, margin: NA, src: "https://www.hindustantimes.com/elections/lok-sabha/constituencies/jalandhar-pb_4_2024" },
+      { name: "संतोख सिंह चौधरी", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2014", votes: NA, share: NA, margin: NA, src: "https://www.hindustantimes.com/elections/lok-sabha/constituencies/jalandhar-pb_4_2024" },
+      { name: "मोहिंदर सिंह कायपी", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2009", votes: NA, share: NA, margin: NA, src: "https://www.hindustantimes.com/elections/lok-sabha/constituencies/jalandhar-pb_4_2024" }
+    ]
+  },
+  "phagwara-ac": {
+    tab: "फ़गवाड़ा विधानसभा", tabEn: "Phagwara Assembly",
+    now: { name: "बलविंदर सिंह ढालीवाल", role: "विधायक (MLA)", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2022", votes: "37,217", share: "29.32%", margin: "2,712", assets: "₹2.35 करोड़", cases: "कोई घोषित मामला नहीं", src: "https://www.myneta.info/punjab2022/index.php?action=show_candidates&constituency_id=27" },
+    past: [
+      { name: "बलविंदर सिंह ढालीवाल (उपचुनाव)", party: "भारतीय राष्ट्रीय कांग्रेस (INC)", year: "2019", votes: "49,215", share: "47.62%", margin: "26,116", src: "https://www.oneindia.com/phagwara-assembly-elections-pb-29/" },
+      { name: "सोम प्रकाश", party: "भारतीय जनता पार्टी (BJP)", year: "2017", votes: NA, share: NA, margin: NA, src: "https://www.oneindia.com/phagwara-assembly-elections-pb-29/" },
+      { name: "सोम प्रकाश", party: "भारतीय जनता पार्टी (BJP)", year: "2012", votes: NA, share: NA, margin: NA, src: "https://www.oneindia.com/phagwara-assembly-elections-pb-29/" }
+    ]
+  }
+};
+
+var ROWS = [
+  ["पद · Position", "role"],
+  ["पार्टी · Party", "party"],
+  ["चुनाव वर्ष · Election year", "year"],
+  ["प्राप्त वोट · Votes", "votes"],
+  ["वोट हिस्सा · Vote share", "share"],
+  ["जीत का अंतर · Margin", "margin"],
+  ["घोषित संपत्ति · Declared assets", "assets"],
+  ["घोषित फ़ौजदारी मामले · Declared cases", "cases"]
+];
+
+var curSeat = "meerut-ac";
+
+document.addEventListener("DOMContentLoaded", function () {
+  var tabs = document.getElementById("seatTabs");
+  var pastSel = document.getElementById("pastSel");
+
+  Object.keys(SEATS).forEach(function (k) {
+    var b = document.createElement("button");
+    b.className = "seat-tab" + (k === curSeat ? " on" : "");
+    b.setAttribute("data-k", k);
+    b.textContent = document.body.getAttribute("data-lang") === "hi" ? SEATS[k].tab : SEATS[k].tabEn;
+    b.addEventListener("click", function () {
+      curSeat = k;
+      tabs.querySelectorAll(".seat-tab").forEach(function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      buildPastOptions();
+      renderCompare();
+    });
+    tabs.appendChild(b);
+  });
+
+  function buildPastOptions() {
+    pastSel.innerHTML = "";
+    SEATS[curSeat].past.forEach(function (p, i) {
+      pastSel.add(new Option(p.name + "  (" + p.year + ")", i));
+    });
+    pastSel.value = 0;
+  }
+
+  function rowVal(o, key) { return (o && o[key]) ? o[key] : NA; }
+
+  function renderCompare() {
+    var now = SEATS[curSeat].now;
+    var past = SEATS[curSeat].past[pastSel.value || 0];
+    document.getElementById("nowName").textContent = now.name + " (" + now.year + ")";
+    document.getElementById("pastName").textContent = past.name + " (" + past.year + ")";
+    document.getElementById("nowAvatar").textContent = now.name.trim().charAt(0);
+    document.getElementById("pastAvatar").textContent = past.name.trim().charAt(0);
+    document.getElementById("colNow").textContent = "अभी · " + now.year;
+    document.getElementById("colPast").textContent = "पूर्व · " + past.year;
+    document.getElementById("pastYearBadge").textContent = "पूर्व · Past (" + past.year + ")";
+
+    var html = ROWS.map(function (r) {
+      return "<tr><td class='label'>" + r[0] + "</td><td>" + rowVal(now, r[1]) + "</td><td>" + rowVal(past, r[1]) + "</td></tr>";
+    }).join("");
+    document.getElementById("cmpBody").innerHTML = html;
+
+    var srcs = document.getElementById("cmpSrcs");
+    srcs.innerHTML =
+      "<a class='src' target='_blank' rel='noopener' href='" + now.src + "'>📎 अभी का स्रोत ↗</a>" +
+      (past.src ? "<a class='src' target='_blank' rel='noopener' href='" + past.src + "'>📎 पूर्व का स्रोत ↗</a>" : "");
+
+    if (window.anime) {
+      anime({ targets: "#cmpBody tr", opacity: [0, 1], translateY: [8, 0], delay: anime.stagger(35), duration: 380, easing: "easeOutCubic" });
+    }
+  }
+
+  pastSel.addEventListener("change", renderCompare);
+  buildPastOptions();
+  renderCompare();
+});
+</script>
+
+<!-- LOGIN / ONBOARDING -->
+<div class="onb" id="onboarding">
+  <div class="onb-card">
+    <div class="mark">जन</div>
+    <h2>JanNeta में स्वागत है</h2>
+    <p>अपना नाम, राज्य और ज़िला चुनें, ताकि हम आपके क्षेत्र की जानकारी सबसे पहले दिखाएँ।</p>
+    <div class="onb-steps"><i class="on"></i><i></i><i></i></div>
+    <div id="obStep1">
+      <input type="text" id="obName" placeholder="आपका नाम / Your name" maxlength="40">
+      <div class="onb-actions"><button class="btn primary" id="obNext1">आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep2" style="display:none">
+      <div class="onb-grid" id="obStates"></div>
+      <div class="onb-actions"><button class="btn primary" id="obNext2" disabled>आगे बढ़ें</button></div>
+    </div>
+    <div id="obStep3" style="display:none">
+      <div class="onb-grid" id="obDistricts"></div>
+      <div class="onb-actions">
+        <button class="btn ghost" id="obBack2" style="border:1.5px solid var(--line);color:var(--muted)">पीछे</button>
+        <button class="btn primary" id="obDone" disabled>शुरू करें</button>
+      </div>
+    </div>
+    <button class="skip" id="obSkip">बिना लॉग इन जारी रखें</button>
+  </div>
+</div>
+
+<!-- CHAT WIDGET -->
+<button class="chat-fab" id="chatFab" aria-label="Chat with JanNeta">💬</button>
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-head">
+    <div class="bot-avatar">🤖</div>
+    <div><b>JanNeta सहायक</b><small>कुछ भी पूछें · DeepSeek से संचालित · कोई वोट सलाह नहीं</small></div>
+    <button class="chat-close" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-body"></div>
+  <div class="chips-row">
+    <button class="qchip" data-q="मेरठ का वर्तमान विधायक कौन है?">मेरठ का विधायक?</button>
+    <button class="qchip" data-q="MPLADS और MLALAD में क्या अंतर है?">MPLADS vs MLALAD</button>
+    <button class="qchip" data-q="भारत में चुनाव आयोग का काम क्या है?">चुनाव आयोग का काम?</button>
+    <button class="qchip" data-q="किसको वोट दूँ?">किसको वोट दूँ?</button>
+  </div>
+  <div class="chat-input">
+    <input type="text" placeholder="कुछ भी पूछिए… / Ask anything…">
+    <button aria-label="Send">➤</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+<script src="chat.js"></script>
+<script src="main.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2e174f91abb4723',t:'MTc4NzIyOTUyNQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
